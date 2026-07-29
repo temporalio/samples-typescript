@@ -990,6 +990,79 @@ importers:
         specifier: ^6.0.3
         version: 6.0.3
 
+  external-storage:
+    dependencies:
+      '@temporalio/activity':
+        specifier: ^1.21.0
+        version: 1.23.0
+      '@temporalio/client':
+        specifier: ^1.21.0
+        version: 1.23.0
+      '@temporalio/common':
+        specifier: ^1.21.0
+        version: 1.23.0
+      '@temporalio/envconfig':
+        specifier: ^1.21.0
+        version: 1.23.0
+      '@temporalio/proto':
+        specifier: ^1.21.0
+        version: 1.23.0
+      '@temporalio/worker':
+        specifier: ^1.21.0
+        version: 1.23.0(@swc/helpers@0.5.15)
+      '@temporalio/workflow':
+        specifier: ^1.21.0
+        version: 1.23.0
+      nanoid:
+        specifier: ^3.3.8
+        version: 3.3.12
+    devDependencies:
+      '@temporalio/testing':
+        specifier: ^1.21.0
+        version: 1.23.0(@swc/helpers@0.5.15)
+      '@tsconfig/node22':
+        specifier: ^22.0.0
+        version: 22.0.5
+      '@types/mocha':
+        specifier: ^9.1.1
+        version: 9.1.1
+      '@types/node':
+        specifier: ^22.9.1
+        version: 22.12.0
+      '@typescript-eslint/eslint-plugin':
+        specifier: ^8.18.0
+        version: 8.22.0(@typescript-eslint/parser@8.22.0(eslint@8.57.1)(typescript@5.7.3))(eslint@8.57.1)(typescript@5.7.3)
+      '@typescript-eslint/parser':
+        specifier: ^8.18.0
+        version: 8.22.0(eslint@8.57.1)(typescript@5.7.3)
+      eslint:
+        specifier: ^8.57.1
+        version: 8.57.1
+      eslint-config-prettier:
+        specifier: ^9.1.0
+        version: 9.1.0(eslint@8.57.1)
+      eslint-plugin-deprecation:
+        specifier: ^3.0.0
+        version: 3.0.0(eslint@8.57.1)(typescript@5.7.3)
+      mocha:
+        specifier: ^10.0.0
+        version: 10.2.0(ts-node@10.9.2(@swc/core@1.10.11(@swc/helpers@0.5.15))(@types/node@22.12.0)(typescript@5.7.3))
+      nodemon:
+        specifier: ^3.1.7
+        version: 3.1.9
+      prettier:
+        specifier: ^3.4.2
+        version: 3.4.2
+      source-map-support:
+        specifier: ^0.5.21
+        version: 0.5.21
+      ts-node:
+        specifier: ^10.9.2
+        version: 10.9.2(@swc/core@1.10.11(@swc/helpers@0.5.15))(@types/node@22.12.0)(typescript@5.7.3)
+      typescript:
+        specifier: ^5.6.3
+        version: 5.7.3
+
   fetch-esm:
     dependencies:
       '@temporalio/activity':
@@ -18639,7 +18712,7 @@ snapshots:
     dependencies:
       '@babel/compat-data': 7.26.5
       '@babel/helper-validator-option': 7.25.9
-      browserslist: 4.24.4
+      browserslist: 4.28.2
       lru-cache: 5.1.1
       semver: 6.3.1
 
