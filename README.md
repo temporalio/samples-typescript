@@ -120,6 +120,7 @@ and you'll be given the list of sample options.
   This version uses `TemporalOperationHandler` to either return a synchronous result or start a workflow as the async backing operation.
 - [**Nexus Standalone Operations**](./nexus-standalone-operations): Execute Nexus Operations directly from a Temporal Client, without a caller Workflow.
 - [**Nexus Standalone Activity**](./nexus-standalone-activity): Use a `TemporalOperationHandler` to execute a Nexus Operation as a standalone Activity.
+- [**Nexus Completion Callbacks**](./nexus-completion-callbacks): Receive the outcome of a standalone Nexus Operation through a Nexus completion callback.
 
 #### Workflow APIs
 
