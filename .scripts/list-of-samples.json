@@ -32,6 +32,7 @@
     "nestjs-exchange-rates",
     "nextjs-ecommerce-oneclick",
     "nexus-cancellation",
+    "nexus-completion-callbacks",
     "nexus-hello",
     "nexus-messaging",
     "nexus-messaging-temporal-operation",
