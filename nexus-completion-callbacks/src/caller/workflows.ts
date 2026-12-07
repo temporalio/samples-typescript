@@ -1,5 +1,4 @@
 import { log } from '@temporalio/workflow';
-import type { OnCompleteResponse } from '@temporalio/nexus/notifications';
 
 export interface RecordCompletionInput {
   operationId: string;
@@ -8,11 +7,10 @@ export interface RecordCompletionInput {
 }
 
 /** Durable record of a completion callback. */
-export async function recordCompletionWorkflow(input: RecordCompletionInput): Promise<OnCompleteResponse> {
+export async function recordCompletionWorkflow(input: RecordCompletionInput): Promise<void> {
   if (input.error === undefined) {
     log.info(`Operation ${input.operationId} succeeded: ${input.message}`);
   } else {
     log.info(`Operation ${input.operationId} failed: ${input.error}`);
   }
-  return {};
 }

@@ -13,11 +13,12 @@ export const greetingCompletionHandler = nexus.serviceHandler(greetingCompletion
           : { operationId, error: input.result.value.message };
       // Hand the outcome to a Workflow so it's processed durably.
       // USE_EXISTING reuses the running Workflow if the callback is redelivered.
-      return await client.startWorkflow(recordCompletionWorkflow, {
+      await client.startWorkflow(recordCompletionWorkflow, {
         workflowId: `on-complete-${operationId}`,
         args: [record],
         workflowIdConflictPolicy: 'USE_EXISTING',
       });
+      return temporalNexus.TemporalOperationResult.sync({});
     },
   }),
 });
