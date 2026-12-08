@@ -5,13 +5,7 @@ Sample application introduced in these blog posts:
 - [Building Reliable Distributed Systems in Node.js](https://temporal.io/blog/building-reliable-distributed-systems-in-node)
 - [How Durable Execution Works](https://temporal.io/blog/building-reliable-distributed-systems-in-node-js-part-2)
 
-This sample is deployed to:
-
-- Vercel:
-  - [temporal.menu](https://temporal.menu/)
-  - [drive.temporal.menu](https://drive.temporal.menu/)
-- [`apps/worker/`](./apps/worker) is deployed to Render as a [Background Worker](https://render.com/docs/background-workers)
-- The Next.js API routes and Worker connect to [Temporal Cloud](https://temporal.io/cloud)
+This sample used to be hosted at temporal.menu and drive.temporal.menu. Those addresses now redirect here. To try the sample, run it locally with the steps in [Running this sample](#running-this-sample).
 
 This sample demonstrates:
 
