@@ -26,9 +26,10 @@ const acts = proxyActivities<Record<string, (input: ActivityInput) => Promise<Ac
   startToCloseTimeout: '1 minute',
 });
 
-export async function DSLInterpreter(dsl: DSL): Promise<void> {
+export async function DSLInterpreter(dsl: DSL): Promise<Record<string, string | undefined>> {
   const bindings = dsl.variables as Record<string, string>;
   await execute(dsl.root, bindings);
+  return bindings;
 }
 
 async function execute(statement: Statement, bindings: Record<string, string | undefined>): Promise<void> {
