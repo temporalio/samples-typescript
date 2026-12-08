@@ -4,8 +4,8 @@ export const Footer = ({ showDriverPortal = false }: { showDriverPortal?: boolea
   const navigation = {
     main: [
       showDriverPortal
-        ? { name: 'Driver portal', href: 'https://drive.temporal.menu' }
-        : { name: 'Customer site', href: 'https://temporal.menu' },
+        ? { name: 'Driver portal', href: 'http://localhost:3001' }
+        : { name: 'Customer site', href: 'http://localhost:3000' },
       { name: 'Blog post', href: 'https://temporal.io/blog/building-reliable-distributed-systems-in-node' },
     ],
     social: [
