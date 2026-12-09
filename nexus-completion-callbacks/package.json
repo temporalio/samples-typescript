@@ -23,16 +23,16 @@
     ]
   },
   "dependencies": {
-    "@temporalio/activity": "^1.27.0",
-    "@temporalio/client": "^1.27.0",
-    "@temporalio/envconfig": "^1.27.0",
-    "@temporalio/nexus": "^1.27.0",
-    "@temporalio/worker": "^1.27.0",
-    "@temporalio/workflow": "^1.27.0",
+    "@temporalio/activity": "^1.28.0",
+    "@temporalio/client": "^1.28.0",
+    "@temporalio/envconfig": "^1.28.0",
+    "@temporalio/nexus": "^1.28.0",
+    "@temporalio/worker": "^1.28.0",
+    "@temporalio/workflow": "^1.28.0",
     "nexus-rpc": "^0.0.3"
   },
   "devDependencies": {
-    "@temporalio/testing": "^1.27.0",
+    "@temporalio/testing": "^1.28.0",
     "@tsconfig/node22": "^22.0.0",
     "@types/mocha": "10.x",
     "@types/node": "^22.9.1",
