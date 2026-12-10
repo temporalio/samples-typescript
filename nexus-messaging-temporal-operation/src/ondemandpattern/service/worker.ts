@@ -14,7 +14,7 @@ async function run() {
       taskQueue: HANDLER_TASK_QUEUE,
       workflowsPath: require.resolve('./workflows'),
       activities: createActivities(),
-      nexusServices: [nexusRemoteGreetingServiceHandler as any],
+      nexusServices: [nexusRemoteGreetingServiceHandler],
     });
 
     await worker.run();

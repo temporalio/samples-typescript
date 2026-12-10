@@ -43,7 +43,7 @@ async function run() {
       taskQueue: HANDLER_TASK_QUEUE,
       workflowsPath: require.resolve('./workflows'),
       activities: createActivities(),
-      nexusServices: [nexusGreetingServiceHandler as any],
+      nexusServices: [nexusGreetingServiceHandler],
     });
 
     await worker.run();

@@ -1,6 +1,10 @@
 This sample shows how to expose a long-running workflow's queries, updates, and signals as Nexus operations. This
-version uses the experimental `TemporalOperationHandler` to allow Nexus operation handlers to either return
-a synchronous result or start a workflow as the async backing operation.
+version uses the experimental `serviceHandler` helper from `@temporalio/nexus`. Each async handler receives the Temporal
+Nexus client and the operation input. Return the output directly to answer within the Nexus start request, or return the
+result of a Temporal Nexus client call that starts backing work. Use `cancellationSignal()` from `@temporalio/nexus`
+to observe cancellation of the running handler invocation.
+
+> **DO NOT MERGE.** The TypeScript SDK release with function-based handlers and the updated cancellation API is TBD.
 
 There are two self-contained examples, each in its own directory under `src/`:
 

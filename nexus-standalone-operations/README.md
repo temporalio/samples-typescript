@@ -6,13 +6,15 @@
 
 This sample demonstrates how to execute Nexus Operations directly from client code, without wrapping them in a caller Workflow. It shows both synchronous and workflow-backed Operations, plus listing and counting standalone Nexus Operation executions.
 
+> **DO NOT MERGE.** The TypeScript SDK release with function-based handlers and direct returns is TBD.
+
 The starter and worker connect to two different namespaces (a "caller" namespace and a "handler" namespace) — this mirrors how Nexus is typically used to cross namespace boundaries. The client is configured via the SDK's [environment configuration](https://docs.temporal.io/develop/environment-configuration) support (`loadClientConnectConfig()`), which reads `TEMPORAL_NAMESPACE`, `TEMPORAL_ADDRESS`, etc. from the environment (and optionally profiles from `temporal.toml`).
 
 ## Structure
 
 - `src/api.ts` - Defines the Nexus Service, including its input and output types.
 - `src/shared.ts` - Shared constants (task queue and Nexus endpoint names).
-- `src/worker/handler.ts` - Implements the synchronous `echo` Operation and the workflow-backed `hello` Operation.
+- `src/worker/handler.ts` - Registers async functions for the synchronous `echo` Operation and the workflow-backed `hello` Operation using `serviceHandler` from `@temporalio/nexus`.
 - `src/worker/workflows.ts` - Defines the Workflow used by the `hello` Operation.
 - `src/worker/worker.ts` - Runs the Worker that hosts the Nexus Service handler.
 - `src/starter.ts` - Executes standalone Nexus Operations from a Temporal Client.

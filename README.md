@@ -117,9 +117,9 @@ and you'll be given the list of sample options.
   This contains two samples, one sending messages to an existing workflow and a second that creates a workflow through Nexus
   and sends messages to it.
 - [**Nexus Messaging Temporal Operation**](./nexus-messaging-temporal-operation): Demonstrates how to send signal, update and query messages through Nexus.
-  This version uses `TemporalOperationHandler` to either return a synchronous result or start a workflow as the async backing operation.
+  This version uses the Temporal SDK's `serviceHandler` to register functions that either return a synchronous result or start a Workflow as the async backing operation.
 - [**Nexus Standalone Operations**](./nexus-standalone-operations): Execute Nexus Operations directly from a Temporal Client, without a caller Workflow.
-- [**Nexus Standalone Activity**](./nexus-standalone-activity): Use a `TemporalOperationHandler` to execute a Nexus Operation as a standalone Activity.
+- [**Nexus Standalone Activity**](./nexus-standalone-activity): Use a Temporal Nexus handler to execute a Nexus Operation as a standalone Activity.
 
 #### Workflow APIs
 

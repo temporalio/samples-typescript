@@ -1,6 +1,8 @@
 # Nexus Operation backed by a standalone Activity
 
-This sample demonstrates how a Nexus Operation implemented with a `TemporalOperationHandler` can start a standalone Activity. The starter invokes the Nexus Operation directly from a Temporal Client, the handler starts the Activity, and the Activity result completes the Operation.
+This sample demonstrates how a Nexus Operation handler can start a standalone Activity. The starter invokes the Nexus Operation directly from a Temporal Client, the handler starts the Activity, and the Activity result completes the Operation.
+
+> **DO NOT MERGE.** The TypeScript SDK release with function-based handlers is TBD.
 
 These APIs are experimental and may change in future releases.
 
@@ -8,7 +10,7 @@ These APIs are experimental and may change in future releases.
 
 - `src/api.ts` defines the Nexus Service and its typed input and output.
 - `src/activities.ts` implements the Activity that backs the Nexus Operation.
-- `src/handler.ts` implements the Operation with `TemporalOperationHandler` and starts the standalone Activity through its typed Activity client.
+- `src/handler.ts` registers an async handler with `@temporalio/nexus`'s `serviceHandler` and starts the standalone Activity through its typed Activity client.
 - `src/worker.ts` runs a Worker that handles both Nexus and Activity tasks.
 - `src/starter.ts` starts the Nexus Operation directly from a Temporal Client.
 
