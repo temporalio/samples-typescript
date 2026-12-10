@@ -54,8 +54,9 @@ describe('openai-agents/mcp workflow scenarios', function () {
               'filesystem',
               () =>
                 new MCPServerStdio({
-                  command: 'npx',
-                  args: ['ts-node', filesystemServerPath],
+                  // Run Node with ts-node directly; `npx` resolves the wrong path on Windows.
+                  command: process.execPath,
+                  args: ['-r', require.resolve('ts-node/register'), filesystemServerPath],
                   name: 'filesystem',
                 }),
             ),
