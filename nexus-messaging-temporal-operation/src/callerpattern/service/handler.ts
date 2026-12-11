@@ -1,41 +1,29 @@
-import * as nexus from 'nexus-rpc';
 import * as temporalNexus from '@temporalio/nexus';
-import { nexusGreetingService, GetLanguagesInput, GetLanguageInput, SetLanguageInput, ApproveInput } from '../api';
+import { nexusGreetingService } from '../api';
 import { getLanguagesQuery, getLanguageQuery, setLanguageUpdate, approveSignal } from './workflows';
 
 function workflowIdForUser(userId: string): string {
   return `GreetingWorkflow_for_${userId}`;
 }
 
-export const nexusGreetingServiceHandler = nexus.serviceHandler(nexusGreetingService, {
-  getLanguages: new temporalNexus.TemporalOperationHandler({
-    async start(_ctx, client, input: GetLanguagesInput) {
-      const handle = client.client.workflow.getHandle(workflowIdForUser(input.userId));
-      const result = await handle.query(getLanguagesQuery);
-      return temporalNexus.TemporalOperationResult.sync(result);
-    },
-  }),
+export const nexusGreetingServiceHandler = temporalNexus.serviceHandler(nexusGreetingService, {
+  async getLanguages(client, input) {
+    const handle = client.client.workflow.getHandle(workflowIdForUser(input.userId));
+    return handle.query(getLanguagesQuery);
+  },
 
-  getLanguage: new temporalNexus.TemporalOperationHandler({
-    async start(_ctx, client, input: GetLanguageInput) {
-      const handle = client.client.workflow.getHandle(workflowIdForUser(input.userId));
-      const result = await handle.query(getLanguageQuery);
-      return temporalNexus.TemporalOperationResult.sync(result);
-    },
-  }),
+  async getLanguage(client, input) {
+    const handle = client.client.workflow.getHandle(workflowIdForUser(input.userId));
+    return handle.query(getLanguageQuery);
+  },
 
-  setLanguage: new temporalNexus.TemporalOperationHandler({
-    async start(_ctx, client, input: SetLanguageInput) {
-      const handle = client.getWorkflowHandle(workflowIdForUser(input.userId));
-      return await handle.update(setLanguageUpdate, { args: [{ language: input.language }], waitForStage: 'ACCEPTED' });
-    },
-  }),
+  async setLanguage(client, input) {
+    const handle = client.getWorkflowHandle(workflowIdForUser(input.userId));
+    return await handle.update(setLanguageUpdate, { args: [{ language: input.language }], waitForStage: 'ACCEPTED' });
+  },
 
-  approve: new temporalNexus.TemporalOperationHandler({
-    async start(_ctx, client, input: ApproveInput) {
-      const handle = client.getWorkflowHandle(workflowIdForUser(input.userId));
-      await handle.signal(approveSignal);
-      return temporalNexus.TemporalOperationResult.sync(undefined);
-    },
-  }),
+  async approve(client, input) {
+    const handle = client.getWorkflowHandle(workflowIdForUser(input.userId));
+    await handle.signal(approveSignal);
+  },
 });
