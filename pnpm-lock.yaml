@@ -993,60 +993,57 @@ importers:
   external-storage:
     dependencies:
       '@temporalio/activity':
-        specifier: ^1.24.0
-        version: 1.24.0
+        specifier: ^1.25.0
+        version: 1.28.0(long@5.3.2)(protobufjs@8.8.1)
       '@temporalio/client':
-        specifier: ^1.24.0
-        version: 1.24.0
+        specifier: ^1.25.0
+        version: 1.28.0(long@5.3.2)(protobufjs@8.8.1)
       '@temporalio/common':
-        specifier: ^1.24.0
-        version: 1.24.0
+        specifier: ^1.25.0
+        version: 1.28.0(long@5.3.2)(protobufjs@8.8.1)
       '@temporalio/envconfig':
-        specifier: ^1.24.0
-        version: 1.24.0
+        specifier: ^1.25.0
+        version: 1.28.0(long@5.3.2)(protobufjs@8.8.1)
       '@temporalio/proto':
-        specifier: ^1.24.0
-        version: 1.24.0
+        specifier: ^1.25.0
+        version: 1.28.0
       '@temporalio/worker':
-        specifier: ^1.24.0
-        version: 1.24.0(@swc/helpers@0.5.15)
+        specifier: ^1.25.0
+        version: 1.28.0(@swc/helpers@0.5.15)(long@5.3.2)(protobufjs@8.8.1)
       '@temporalio/workflow':
-        specifier: ^1.24.0
-        version: 1.24.0
+        specifier: ^1.25.0
+        version: 1.28.0(long@5.3.2)(protobufjs@8.8.1)
       nanoid:
-        specifier: ^3.3.8
+        specifier: 3.x
         version: 3.3.12
     devDependencies:
       '@temporalio/testing':
-        specifier: ^1.24.0
-        version: 1.24.0(@swc/helpers@0.5.15)
+        specifier: ^1.25.0
+        version: 1.28.0(@swc/helpers@0.5.15)(long@5.3.2)(protobufjs@8.8.1)
       '@tsconfig/node22':
         specifier: ^22.0.0
         version: 22.0.5
       '@types/mocha':
-        specifier: ^9.1.1
-        version: 9.1.1
+        specifier: 10.x
+        version: 10.0.10
       '@types/node':
         specifier: ^22.9.1
         version: 22.12.0
       '@typescript-eslint/eslint-plugin':
-        specifier: ^8.18.0
-        version: 8.22.0(@typescript-eslint/parser@8.22.0(eslint@8.57.1)(typescript@5.7.3))(eslint@8.57.1)(typescript@5.7.3)
+        specifier: ^8.72.1
+        version: 8.72.1(@typescript-eslint/parser@8.72.1(eslint@8.57.1)(typescript@6.0.3))(eslint@8.57.1)(typescript@6.0.3)
       '@typescript-eslint/parser':
-        specifier: ^8.18.0
-        version: 8.22.0(eslint@8.57.1)(typescript@5.7.3)
+        specifier: ^8.72.1
+        version: 8.72.1(eslint@8.57.1)(typescript@6.0.3)
       eslint:
         specifier: ^8.57.1
         version: 8.57.1
       eslint-config-prettier:
         specifier: ^9.1.0
         version: 9.1.0(eslint@8.57.1)
-      eslint-plugin-deprecation:
-        specifier: ^3.0.0
-        version: 3.0.0(eslint@8.57.1)(typescript@5.7.3)
       mocha:
-        specifier: ^10.0.0
-        version: 10.2.0(ts-node@10.9.2(@swc/core@1.10.11(@swc/helpers@0.5.15))(@types/node@22.12.0)(typescript@5.7.3))
+        specifier: ^12.0.3
+        version: 12.0.3(ts-node@10.9.2(@swc/core@1.10.11(@swc/helpers@0.5.15))(@types/node@22.12.0)(typescript@6.0.3))
       nodemon:
         specifier: ^3.1.7
         version: 3.1.9
@@ -1058,10 +1055,10 @@ importers:
         version: 0.5.21
       ts-node:
         specifier: ^10.9.2
-        version: 10.9.2(@swc/core@1.10.11(@swc/helpers@0.5.15))(@types/node@22.12.0)(typescript@5.7.3)
+        version: 10.9.2(@swc/core@1.10.11(@swc/helpers@0.5.15))(@types/node@22.12.0)(typescript@6.0.3)
       typescript:
-        specifier: ^5.6.3
-        version: 5.7.3
+        specifier: ^6.0.3
+        version: 6.0.3
 
   fetch-esm:
     dependencies:
@@ -1820,7 +1817,7 @@ importers:
         version: 1.25.0(long@5.3.2)(protobufjs@8.8.1)
       '@temporalio/interceptors-opentelemetry-v2':
         specifier: ^1.25.0
-        version: 1.25.0(@temporalio/common@1.25.0(long@5.3.2)(protobufjs@8.8.1))(@temporalio/workflow@1.25.0(long@5.3.2)(protobufjs@8.8.1))
+        version: 1.25.0(@temporalio/common@1.28.0(long@5.3.2)(protobufjs@8.8.1))(@temporalio/workflow@1.25.0(long@5.3.2)(protobufjs@8.8.1))
       '@temporalio/worker':
         specifier: ^1.25.0
         version: 1.25.0(@swc/helpers@0.5.15)(long@5.3.2)(protobufjs@8.8.1)
@@ -1887,10 +1884,10 @@ importers:
         version: 1.25.0(long@5.3.2)(protobufjs@8.8.1)
       '@temporalio/interceptors-opentelemetry':
         specifier: ^1.25.0
-        version: 1.25.0(@temporalio/common@1.25.0(long@5.3.2)(protobufjs@8.8.1))(@temporalio/workflow@1.25.0(long@5.3.2)(protobufjs@8.8.1))
+        version: 1.25.0(@temporalio/common@1.28.0(long@5.3.2)(protobufjs@8.8.1))(@temporalio/workflow@1.25.0(long@5.3.2)(protobufjs@8.8.1))
       '@temporalio/lambda-worker':
         specifier: ^1.25.0
-        version: 1.25.0(@aws-lambda-powertools/logger@2.33.0)(@opentelemetry/exporter-trace-otlp-grpc@0.52.1(@opentelemetry/api@1.9.0))(@opentelemetry/resources@1.30.1(@opentelemetry/api@1.9.0))(@opentelemetry/sdk-trace-base@1.30.1(@opentelemetry/api@1.9.0))(@swc/helpers@0.5.15)(@temporalio/interceptors-opentelemetry@1.25.0(@temporalio/common@1.25.0(long@5.3.2)(protobufjs@8.8.1))(@temporalio/workflow@1.25.0(long@5.3.2)(protobufjs@8.8.1)))(@types/aws-lambda@8.10.161)(long@5.3.2)(protobufjs@8.8.1)
+        version: 1.25.0(@aws-lambda-powertools/logger@2.33.0)(@opentelemetry/exporter-trace-otlp-grpc@0.52.1(@opentelemetry/api@1.9.0))(@opentelemetry/resources@1.30.1(@opentelemetry/api@1.9.0))(@opentelemetry/sdk-trace-base@1.30.1(@opentelemetry/api@1.9.0))(@swc/helpers@0.5.15)(@temporalio/interceptors-opentelemetry@1.25.0(@temporalio/common@1.28.0(long@5.3.2)(protobufjs@8.8.1))(@temporalio/workflow@1.25.0(long@5.3.2)(protobufjs@8.8.1)))(@types/aws-lambda@8.10.161)(long@5.3.2)(protobufjs@8.8.1)
       '@temporalio/worker':
         specifier: ^1.25.0
         version: 1.25.0(@swc/helpers@0.5.15)(long@5.3.2)(protobufjs@8.8.1)
@@ -18659,7 +18656,7 @@ snapshots:
     dependencies:
       '@babel/compat-data': 7.26.5
       '@babel/helper-validator-option': 7.25.9
-      browserslist: 4.28.2
+      browserslist: 4.24.4
       lru-cache: 5.1.1
       semver: 6.3.1
 
@@ -21627,7 +21624,7 @@ snapshots:
   '@mikro-orm/mariadb@6.6.16(@mikro-orm/core@6.6.16)(pg@8.20.0)':
     dependencies:
       '@mikro-orm/core': 6.6.16
-      '@mikro-orm/knex': 6.6.16(@mikro-orm/core@6.6.16)(mariadb@3.4.5)(pg@8.20.0)(sqlite3@5.1.7)
+      '@mikro-orm/knex': 6.6.16(@mikro-orm/core@6.6.16)(mariadb@3.4.5)(mysql2@3.20.0(@types/node@22.12.0))(pg@8.20.0)
       mariadb: 3.4.5
     transitivePeerDependencies:
       - better-sqlite3
@@ -21683,7 +21680,7 @@ snapshots:
   '@mikro-orm/postgresql@6.6.16(@mikro-orm/core@6.6.16)(mariadb@3.4.5)':
     dependencies:
       '@mikro-orm/core': 6.6.16
-      '@mikro-orm/knex': 6.6.16(@mikro-orm/core@6.6.16)(mariadb@3.4.5)(pg@8.20.0)(sqlite3@5.1.7)
+      '@mikro-orm/knex': 6.6.16(@mikro-orm/core@6.6.16)(mariadb@3.4.5)(mysql2@3.20.0(@types/node@22.12.0))(pg@8.20.0)
       pg: 8.20.0
       postgres-array: 3.0.4
       postgres-date: 2.1.0
@@ -23522,11 +23519,11 @@ snapshots:
     dependencies:
       '@google/adk': 2.0.0(8531262d13e5d3e38fb82b765923df10)
       '@google/genai': 2.19.0(@modelcontextprotocol/sdk@1.29.0(zod@4.6.7))
-      '@temporalio/activity': 1.25.0(long@5.3.2)(protobufjs@8.8.1)
-      '@temporalio/common': 1.25.0(long@5.3.2)(protobufjs@8.8.1)
+      '@temporalio/activity': 1.28.0(long@5.3.2)(protobufjs@8.8.1)
+      '@temporalio/common': 1.28.0(long@5.3.2)(protobufjs@8.8.1)
       '@temporalio/plugin': 1.25.0
-      '@temporalio/worker': 1.25.0(@swc/helpers@0.5.15)(long@5.3.2)(protobufjs@8.8.1)
-      '@temporalio/workflow': 1.25.0(long@5.3.2)(protobufjs@8.8.1)
+      '@temporalio/worker': 1.28.0(@swc/helpers@0.5.15)(long@5.3.2)(protobufjs@8.8.1)
+      '@temporalio/workflow': 1.28.0(long@5.3.2)(protobufjs@8.8.1)
       '@temporalio/workflow-streams': 1.25.0(long@5.3.2)(protobufjs@8.8.1)
       '@ungap/structured-clone': 1.3.2
       headers-polyfill: 4.0.3
@@ -23552,13 +23549,13 @@ snapshots:
       - uglify-js
       - webpack-cli
 
-  '@temporalio/interceptors-opentelemetry-v2@1.25.0(@temporalio/common@1.25.0(long@5.3.2)(protobufjs@8.8.1))(@temporalio/workflow@1.25.0(long@5.3.2)(protobufjs@8.8.1))':
+  '@temporalio/interceptors-opentelemetry-v2@1.25.0(@temporalio/common@1.28.0(long@5.3.2)(protobufjs@8.8.1))(@temporalio/workflow@1.25.0(long@5.3.2)(protobufjs@8.8.1))':
     dependencies:
       '@opentelemetry/api': 1.9.0
       '@opentelemetry/core': 2.9.0(@opentelemetry/api@1.9.0)
       '@opentelemetry/resources': 2.9.0(@opentelemetry/api@1.9.0)
       '@opentelemetry/sdk-trace-base': 2.9.0(@opentelemetry/api@1.9.0)
-      '@temporalio/common': 1.25.0(long@5.3.2)(protobufjs@8.8.1)
+      '@temporalio/common': 1.28.0(long@5.3.2)(protobufjs@8.8.1)
       '@temporalio/plugin': 1.25.0
     optionalDependencies:
       '@temporalio/workflow': 1.25.0(long@5.3.2)(protobufjs@8.8.1)
@@ -23574,7 +23571,18 @@ snapshots:
     optionalDependencies:
       '@temporalio/workflow': 1.25.0(long@5.3.2)(protobufjs@8.8.1)
 
-  '@temporalio/lambda-worker@1.25.0(@aws-lambda-powertools/logger@2.33.0)(@opentelemetry/exporter-trace-otlp-grpc@0.52.1(@opentelemetry/api@1.9.0))(@opentelemetry/resources@1.30.1(@opentelemetry/api@1.9.0))(@opentelemetry/sdk-trace-base@1.30.1(@opentelemetry/api@1.9.0))(@swc/helpers@0.5.15)(@temporalio/interceptors-opentelemetry@1.25.0(@temporalio/common@1.25.0(long@5.3.2)(protobufjs@8.8.1))(@temporalio/workflow@1.25.0(long@5.3.2)(protobufjs@8.8.1)))(@types/aws-lambda@8.10.161)(long@5.3.2)(protobufjs@8.8.1)':
+  '@temporalio/interceptors-opentelemetry@1.25.0(@temporalio/common@1.28.0(long@5.3.2)(protobufjs@8.8.1))(@temporalio/workflow@1.25.0(long@5.3.2)(protobufjs@8.8.1))':
+    dependencies:
+      '@opentelemetry/api': 1.9.0
+      '@opentelemetry/core': 1.30.1(@opentelemetry/api@1.9.0)
+      '@opentelemetry/resources': 1.30.1(@opentelemetry/api@1.9.0)
+      '@opentelemetry/sdk-trace-base': 1.30.1(@opentelemetry/api@1.9.0)
+      '@temporalio/common': 1.28.0(long@5.3.2)(protobufjs@8.8.1)
+      '@temporalio/plugin': 1.25.0
+    optionalDependencies:
+      '@temporalio/workflow': 1.25.0(long@5.3.2)(protobufjs@8.8.1)
+
+  '@temporalio/lambda-worker@1.25.0(@aws-lambda-powertools/logger@2.33.0)(@opentelemetry/exporter-trace-otlp-grpc@0.52.1(@opentelemetry/api@1.9.0))(@opentelemetry/resources@1.30.1(@opentelemetry/api@1.9.0))(@opentelemetry/sdk-trace-base@1.30.1(@opentelemetry/api@1.9.0))(@swc/helpers@0.5.15)(@temporalio/interceptors-opentelemetry@1.25.0(@temporalio/common@1.28.0(long@5.3.2)(protobufjs@8.8.1))(@temporalio/workflow@1.25.0(long@5.3.2)(protobufjs@8.8.1)))(@types/aws-lambda@8.10.161)(long@5.3.2)(protobufjs@8.8.1)':
     dependencies:
       '@temporalio/common': 1.25.0(long@5.3.2)(protobufjs@8.8.1)
       '@temporalio/envconfig': 1.25.0(long@5.3.2)(protobufjs@8.8.1)
@@ -23586,7 +23594,7 @@ snapshots:
       '@opentelemetry/exporter-trace-otlp-grpc': 0.52.1(@opentelemetry/api@1.9.0)
       '@opentelemetry/resources': 1.30.1(@opentelemetry/api@1.9.0)
       '@opentelemetry/sdk-trace-base': 1.30.1(@opentelemetry/api@1.9.0)
-      '@temporalio/interceptors-opentelemetry': 1.25.0(@temporalio/common@1.25.0(long@5.3.2)(protobufjs@8.8.1))(@temporalio/workflow@1.25.0(long@5.3.2)(protobufjs@8.8.1))
+      '@temporalio/interceptors-opentelemetry': 1.25.0(@temporalio/common@1.28.0(long@5.3.2)(protobufjs@8.8.1))(@temporalio/workflow@1.25.0(long@5.3.2)(protobufjs@8.8.1))
       '@types/aws-lambda': 8.10.161
     transitivePeerDependencies:
       - '@minify-html/node'
@@ -23605,12 +23613,12 @@ snapshots:
 
   '@temporalio/langsmith@2.0.0(@swc/helpers@0.5.15)(langsmith@0.10.13(@opentelemetry/api@1.9.0)(@opentelemetry/exporter-trace-otlp-proto@0.220.0(@opentelemetry/api@1.9.0))(@opentelemetry/sdk-trace-base@2.9.0(@opentelemetry/api@1.9.0))(openai@7.63.0(@aws-sdk/credential-provider-node@3.972.98)(@smithy/signature-v4@5.7.5)(google-auth-library@10.9.1)(undici@7.30.1)(ws@8.18.0)(zod@4.6.7))(ws@8.18.0))(long@5.3.2)(protobufjs@8.8.1)':
     dependencies:
-      '@temporalio/activity': 1.25.0(long@5.3.2)(protobufjs@8.8.1)
-      '@temporalio/client': 1.25.0(long@5.3.2)(protobufjs@8.8.1)
-      '@temporalio/common': 1.25.0(long@5.3.2)(protobufjs@8.8.1)
+      '@temporalio/activity': 1.28.0(long@5.3.2)(protobufjs@8.8.1)
+      '@temporalio/client': 1.28.0(long@5.3.2)(protobufjs@8.8.1)
+      '@temporalio/common': 1.28.0(long@5.3.2)(protobufjs@8.8.1)
       '@temporalio/plugin': 1.25.0
-      '@temporalio/worker': 1.25.0(@swc/helpers@0.5.15)(long@5.3.2)(protobufjs@8.8.1)
-      '@temporalio/workflow': 1.25.0(long@5.3.2)(protobufjs@8.8.1)
+      '@temporalio/worker': 1.28.0(@swc/helpers@0.5.15)(long@5.3.2)(protobufjs@8.8.1)
+      '@temporalio/workflow': 1.28.0(long@5.3.2)(protobufjs@8.8.1)
       langsmith: 0.10.13(@opentelemetry/api@1.9.0)(@opentelemetry/exporter-trace-otlp-proto@0.220.0(@opentelemetry/api@1.9.0))(@opentelemetry/sdk-trace-base@2.9.0(@opentelemetry/api@1.9.0))(openai@7.63.0(@aws-sdk/credential-provider-node@3.972.98)(@smithy/signature-v4@5.7.5)(google-auth-library@10.9.1)(undici@7.30.1)(ws@8.18.0)(zod@4.6.7))(ws@8.18.0)
       long: 5.3.2
       protobufjs: 8.8.1
@@ -23694,11 +23702,11 @@ snapshots:
       '@openai/agents-core': 0.22.0(@aws-sdk/credential-provider-node@3.972.98)(@smithy/signature-v4@5.7.5)(google-auth-library@10.9.1)(undici@7.30.1)(zod@4.4.3)
       '@openai/agents-openai': 0.22.0(@aws-sdk/credential-provider-node@3.972.98)(@smithy/signature-v4@5.7.5)(google-auth-library@10.9.1)(undici@7.30.1)(zod@4.4.3)
       '@opentelemetry/api': 1.9.0
-      '@temporalio/activity': 1.25.0(long@5.3.2)(protobufjs@8.8.1)
-      '@temporalio/common': 1.25.0(long@5.3.2)(protobufjs@8.8.1)
+      '@temporalio/activity': 1.28.0(long@5.3.2)(protobufjs@8.8.1)
+      '@temporalio/common': 1.28.0(long@5.3.2)(protobufjs@8.8.1)
       '@temporalio/plugin': 1.25.0
-      '@temporalio/worker': 1.25.0(@swc/helpers@0.5.15)(long@5.3.2)(protobufjs@8.8.1)
-      '@temporalio/workflow': 1.25.0(long@5.3.2)(protobufjs@8.8.1)
+      '@temporalio/worker': 1.28.0(@swc/helpers@0.5.15)(long@5.3.2)(protobufjs@8.8.1)
+      '@temporalio/workflow': 1.28.0(long@5.3.2)(protobufjs@8.8.1)
       '@temporalio/workflow-streams': 1.25.0(long@5.3.2)(protobufjs@8.8.1)
       '@ungap/structured-clone': 1.3.2
       headers-polyfill: 4.0.3
@@ -23748,11 +23756,11 @@ snapshots:
   '@temporalio/strands-agents@2.0.0(@strands-agents/sdk@1.26.0(@a2a-js/sdk@0.3.14(@grpc/grpc-js@1.14.4)(express@5.2.1))(@google/genai@2.19.0(@modelcontextprotocol/sdk@1.29.0(zod@4.4.3)))(@modelcontextprotocol/client@2.4.0)(@opentelemetry/api@1.9.0)(@opentelemetry/resources@2.9.0(@opentelemetry/api@1.9.0))(@opentelemetry/sdk-metrics@2.9.0(@opentelemetry/api@1.9.0))(@opentelemetry/sdk-trace-base@2.9.0(@opentelemetry/api@1.9.0))(@opentelemetry/sdk-trace-node@2.9.0(@opentelemetry/api@1.9.0))(@smithy/types@4.20.0)(express@5.2.1)(openai@6.49.0(@aws-sdk/credential-provider-node@3.972.98)(@smithy/signature-v4@5.7.5)(ws@8.18.0)(zod@4.4.3))(zod@4.4.3))(@swc/helpers@0.5.15)(long@5.3.2)(protobufjs@8.8.1)(zod@4.4.3)':
     dependencies:
       '@strands-agents/sdk': 1.26.0(@a2a-js/sdk@0.3.14(@grpc/grpc-js@1.14.4)(express@5.2.1))(@google/genai@2.19.0(@modelcontextprotocol/sdk@1.29.0(zod@4.4.3)))(@modelcontextprotocol/client@2.4.0)(@opentelemetry/api@1.9.0)(@opentelemetry/resources@2.9.0(@opentelemetry/api@1.9.0))(@opentelemetry/sdk-metrics@2.9.0(@opentelemetry/api@1.9.0))(@opentelemetry/sdk-trace-base@2.9.0(@opentelemetry/api@1.9.0))(@opentelemetry/sdk-trace-node@2.9.0(@opentelemetry/api@1.9.0))(@smithy/types@4.20.0)(express@5.2.1)(openai@6.49.0(@aws-sdk/credential-provider-node@3.972.98)(@smithy/signature-v4@5.7.5)(ws@8.18.0)(zod@4.4.3))(zod@4.4.3)
-      '@temporalio/activity': 1.25.0(long@5.3.2)(protobufjs@8.8.1)
-      '@temporalio/common': 1.25.0(long@5.3.2)(protobufjs@8.8.1)
+      '@temporalio/activity': 1.28.0(long@5.3.2)(protobufjs@8.8.1)
+      '@temporalio/common': 1.28.0(long@5.3.2)(protobufjs@8.8.1)
       '@temporalio/plugin': 1.25.0
-      '@temporalio/worker': 1.25.0(@swc/helpers@0.5.15)(long@5.3.2)(protobufjs@8.8.1)
-      '@temporalio/workflow': 1.25.0(long@5.3.2)(protobufjs@8.8.1)
+      '@temporalio/worker': 1.28.0(@swc/helpers@0.5.15)(long@5.3.2)(protobufjs@8.8.1)
+      '@temporalio/workflow': 1.28.0(long@5.3.2)(protobufjs@8.8.1)
       '@temporalio/workflow-streams': 1.25.0(long@5.3.2)(protobufjs@8.8.1)
       '@ungap/structured-clone': 1.3.2
       headers-polyfill: 4.0.3
@@ -23908,12 +23916,12 @@ snapshots:
       '@ai-sdk/mcp': 2.0.79(zod@4.4.3)
       '@ai-sdk/provider': 4.0.30
       '@ai-sdk/provider-utils': 5.0.63(zod@4.4.3)
-      '@temporalio/activity': 1.25.0(long@5.3.2)(protobufjs@8.8.1)
-      '@temporalio/client': 1.25.0(long@5.3.2)(protobufjs@8.8.1)
-      '@temporalio/common': 1.25.0(long@5.3.2)(protobufjs@8.8.1)
+      '@temporalio/activity': 1.28.0(long@5.3.2)(protobufjs@8.8.1)
+      '@temporalio/client': 1.28.0(long@5.3.2)(protobufjs@8.8.1)
+      '@temporalio/common': 1.28.0(long@5.3.2)(protobufjs@8.8.1)
       '@temporalio/plugin': 1.25.0
-      '@temporalio/worker': 1.25.0(@swc/helpers@0.5.15)(long@5.3.2)(protobufjs@8.8.1)
-      '@temporalio/workflow': 1.25.0(long@5.3.2)(protobufjs@8.8.1)
+      '@temporalio/worker': 1.28.0(@swc/helpers@0.5.15)(long@5.3.2)(protobufjs@8.8.1)
+      '@temporalio/workflow': 1.28.0(long@5.3.2)(protobufjs@8.8.1)
       '@temporalio/workflow-streams': 1.25.0(long@5.3.2)(protobufjs@8.8.1)
       '@ungap/structured-clone': 1.3.2
       ai: 7.0.127(zod@4.4.3)

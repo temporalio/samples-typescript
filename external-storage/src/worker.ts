@@ -10,11 +10,6 @@ async function run() {
     workflowsPath: require.resolve('./workflows'),
     activities,
     taskQueue: TASK_QUEUE,
-
-    // The Worker stores payloads on the way out (Activity arguments, Activity and
-    // Workflow results, heartbeat details) and retrieves them on the way in. Run a
-    // second copy of this Worker and it will read blobs the first one wrote, without
-    // any coordination beyond both drivers pointing at the same storage.
     dataConverter: createDataConverter(),
   });
 

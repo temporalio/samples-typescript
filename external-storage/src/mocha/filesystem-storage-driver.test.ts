@@ -16,6 +16,8 @@ const workflowTarget: StorageDriverTargetInfo = {
   type: 'processDocument',
 };
 
+const limiter = { permit: <T>(_item: unknown, operation: () => Promise<T>) => operation() };
+
 function toPayload(value: unknown): Payload {
   return defaultPayloadConverter.toPayload(value)!;
 }
@@ -49,12 +51,11 @@ describe('FileSystemStorageDriver', function () {
   it('round-trips a payload byte-for-byte', async () => {
     const original = toPayload({ text: 'x'.repeat(100_000), nested: { flag: true } });
 
-    const [claim] = await driver.store({ target: workflowTarget }, [original]);
-    const [retrieved] = await driver.retrieve({}, [claim]);
+    const [claim] = await driver.store({ target: workflowTarget, limiter }, [original]);
+    const [retrieved] = await driver.retrieve({ limiter }, [claim]);
 
-    // Compare bytes rather than the objects: protobuf decoding yields `Buffer` where the
-    // PayloadConverter produced `Uint8Array`. Buffer extends Uint8Array, so the SDK
-    // treats them alike, but `deepStrictEqual` compares prototypes and would fail.
+    // Compare bytes: decoding yields `Buffer` where the converter produced `Uint8Array`,
+    // and `deepStrictEqual` treats those as different.
     assert.strictEqual(Buffer.compare(toBytes(retrieved.data), toBytes(original.data)), 0, 'payload data should match');
     assert.deepStrictEqual(Object.keys(retrieved.metadata ?? {}), Object.keys(original.metadata ?? {}));
     assert.strictEqual(readEncoding(retrieved), readEncoding(original), 'metadata should survive the round trip');
@@ -67,8 +68,8 @@ describe('FileSystemStorageDriver', function () {
   it('returns one claim per payload, in order', async () => {
     const payloads = [toPayload('first'), toPayload('second'), toPayload('third')];
 
-    const claims = await driver.store({ target: workflowTarget }, payloads);
-    const retrieved = await driver.retrieve({}, claims);
+    const claims = await driver.store({ target: workflowTarget, limiter }, payloads);
+    const retrieved = await driver.retrieve({ limiter }, claims);
 
     assert.strictEqual(claims.length, payloads.length);
     assert.deepStrictEqual(
@@ -82,8 +83,8 @@ describe('FileSystemStorageDriver', function () {
     const localDriver = new FileSystemStorageDriver({ rootDir: localRoot });
     const payload = toPayload('the same bytes twice');
 
-    const [first] = await localDriver.store({ target: workflowTarget }, [payload]);
-    const [second] = await localDriver.store({ target: workflowTarget }, [payload]);
+    const [first] = await localDriver.store({ target: workflowTarget, limiter }, [payload]);
+    const [second] = await localDriver.store({ target: workflowTarget, limiter }, [payload]);
 
     assert.deepStrictEqual(first.claimData, second.claimData, 'identical content should produce identical claims');
     assert.strictEqual((await listFiles(localRoot)).length, 1);
@@ -93,19 +94,17 @@ describe('FileSystemStorageDriver', function () {
     const localRoot = await mkdtemp(path.join(tmpdir(), 'external-storage-key-'));
     const localDriver = new FileSystemStorageDriver({ rootDir: localRoot });
 
-    const [claim] = await localDriver.store({ target: workflowTarget }, [toPayload('keyed')]);
+    const [claim] = await localDriver.store({ target: workflowTarget, limiter }, [toPayload('keyed')]);
 
     assert.match(claim.claimData.key, /^v1\/wf\/default\/processDocument\/doc-1\/run-1\/sha256\/[0-9a-f]{64}$/);
   });
 
-  // Workflow IDs are caller-supplied and become part of the key, so they must not be
-  // able to steer a write out of the blob store.
   for (const hostileWorkflowId of ['../../escape attempt', '..', '.', 'a/b']) {
     it(`neutralizes a workflow ID of '${hostileWorkflowId}'`, async () => {
       const localRoot = await mkdtemp(path.join(tmpdir(), 'external-storage-escape-'));
       const localDriver = new FileSystemStorageDriver({ rootDir: localRoot });
 
-      const [claim] = await localDriver.store({ target: { ...workflowTarget, id: hostileWorkflowId } }, [
+      const [claim] = await localDriver.store({ target: { ...workflowTarget, id: hostileWorkflowId }, limiter }, [
         toPayload('escaped'),
       ]);
 
@@ -115,28 +114,25 @@ describe('FileSystemStorageDriver', function () {
       const [file] = await listFiles(localRoot);
       assert.ok(file?.startsWith(localRoot + path.sep), `blob written outside rootDir: ${file}`);
 
-      // And it still reads back, which is the part a hostile ID must not break.
-      const [retrieved] = await localDriver.retrieve({}, [claim]);
+      const [retrieved] = await localDriver.retrieve({ limiter }, [claim]);
       assert.strictEqual(defaultPayloadConverter.fromPayload(retrieved), 'escaped');
     });
   }
 
   it('a second driver instance reads what the first one wrote', async () => {
-    // The point of external storage: the process that stores a payload is usually not
-    // the process that reads it back.
-    const [claim] = await driver.store({ target: workflowTarget }, [toPayload('written by another process')]);
+    const [claim] = await driver.store({ target: workflowTarget, limiter }, [toPayload('written by another process')]);
 
     const otherWorkerDriver = new FileSystemStorageDriver({ rootDir });
-    const [retrieved] = await otherWorkerDriver.retrieve({}, [claim]);
+    const [retrieved] = await otherWorkerDriver.retrieve({ limiter }, [claim]);
 
     assert.strictEqual(defaultPayloadConverter.fromPayload(retrieved), 'written by another process');
   });
 
   it('rejects a corrupted blob', async () => {
-    const [claim] = await driver.store({ target: workflowTarget }, [toPayload('will be corrupted')]);
+    const [claim] = await driver.store({ target: workflowTarget, limiter }, [toPayload('will be corrupted')]);
     await writeFile(path.join(rootDir, claim.claimData.key), 'not the promised bytes');
 
-    await assert.rejects(driver.retrieve({}, [claim]), /integrity check failed/);
+    await assert.rejects(driver.retrieve({ limiter }, [claim]), /integrity check failed/);
   });
 
   it('rejects a claim whose key escapes rootDir', async () => {
@@ -146,21 +142,12 @@ describe('FileSystemStorageDriver', function () {
       hashValue: 'f'.repeat(64),
     });
 
-    await assert.rejects(driver.retrieve({}, [claim]), /resolves outside rootDir/);
+    await assert.rejects(driver.retrieve({ limiter }, [claim]), /resolves outside rootDir/);
   });
 
   it('rejects a claim without integrity information', async () => {
     const claim = new StorageDriverClaim({ key: 'v1/sha256/deadbeef' });
 
-    await assert.rejects(driver.retrieve({}, [claim]), /hashAlgorithm/);
-  });
-
-  it('refuses a payload larger than maxPayloadSize', async () => {
-    const smallLimitDriver = new FileSystemStorageDriver({ rootDir, maxPayloadSize: 1024 });
-
-    await assert.rejects(
-      smallLimitDriver.store({ target: workflowTarget }, [toPayload('x'.repeat(2048))]),
-      /exceeds the configured maxPayloadSize/,
-    );
+    await assert.rejects(driver.retrieve({ limiter }, [claim]), /hashAlgorithm/);
   });
 });

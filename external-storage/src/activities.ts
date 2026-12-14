@@ -1,15 +1,7 @@
 import { log } from '@temporalio/activity';
 import type { Document } from './shared';
 
-/**
- * Stands in for OCR or text extraction: takes a large document in and returns a large
- * string out. Both the argument and the return value are offloaded, so neither ever
- * reaches Temporal Server.
- *
- * Nothing here is aware of external storage. By the time the Activity runs, the Worker
- * has already retrieved the argument through the driver; the returned string is stored
- * on the way back out.
- */
+/** Stands in for text extraction. Takes a large document and returns a large string. */
 export async function extractText(document: Document): Promise<string> {
   log.info('extracting text', { document: document.name, contentLength: document.content.length });
 
@@ -24,9 +16,8 @@ export async function extractText(document: Document): Promise<string> {
 }
 
 /**
- * Takes a large argument and returns a small result, so its argument is offloaded and
- * its return value stays inline. Mixing both in one Workflow shows the threshold at
- * work: offloading is decided per payload, by size, not per Activity.
+ * Takes a large argument and returns a small result. The argument is offloaded and the
+ * result stays inline, because the threshold applies to each payload on its own.
  */
 export async function summarize(text: string): Promise<string> {
   const lines = text.split('\n');

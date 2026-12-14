@@ -10,11 +10,6 @@ const DOCUMENT_SIZE_BYTES = 1024 * 1024;
 async function run() {
   const config = loadClientConnectConfig();
   const connection = await Connection.connect(config.connectionOptions);
-
-  // The Client offloads too. Without external storage configured here, the 1 MiB
-  // argument below would be sent inline and rejected for exceeding Temporal's
-  // per-payload limit, and an offloaded result would come back as an unreadable
-  // reference.
   const client = new Client({ connection, dataConverter: createDataConverter() });
 
   const document = makeDocument('quarterly-report.txt', DOCUMENT_SIZE_BYTES);

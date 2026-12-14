@@ -2,15 +2,12 @@ export const TASK_QUEUE = 'external-storage';
 
 export interface Document {
   name: string;
-  /** Raw text of a scanned document. Large enough to be worth keeping out of Workflow History. */
   content: string;
 }
 
 export interface ProcessingResult {
   documentName: string;
-  /** Small enough to stay inline. */
   summary: string;
-  /** Large, and offloaded on its way back to the Client. */
   extractedText: string;
 }
 

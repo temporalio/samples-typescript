@@ -1,21 +1,20 @@
 # External Storage
 
-> **Experimental.** External storage shipped in SDK 1.21.0 and is marked experimental;
-> its API may change.
+> **Experimental.** The external storage API may change.
 
 Temporal stores every Workflow argument, Activity result, Signal, and heartbeat detail in
-Workflow History, and enforces a size limit on each one. External storage moves the large
-ones out: payloads over a size threshold are written to storage you control and replaced
-on the wire by a small reference. The retrieving side resolves the reference before your
-code ever sees it, so Workflow and Activity code stays unchanged.
+Workflow History, and limits the size of each one. External storage moves large payloads
+out of History. Payloads at or above a size threshold are written to storage you control
+and replaced by a small reference. The receiving side resolves the reference before your
+code runs, so Workflow and Activity code does not change.
 
-This sample writes a **custom driver** end to end. It keeps payloads on the filesystem, so
-a Client in one process can hand a 1 MiB argument to a Worker in another process without
-either of them putting it in the Temporal database.
+This sample implements a custom storage driver that keeps payloads on the local
+filesystem. A Client in one process passes a 1 MiB argument to a Worker in another
+process, and neither puts it in the Temporal database.
 
 ## How it works
 
-`ExternalStorage` is configured on the `DataConverter`, on both the Client and the Worker:
+`ExternalStorage` is set on the `DataConverter` of both the Client and the Worker:
 
 ```ts
 new Client({
@@ -29,43 +28,39 @@ new Client({
 });
 ```
 
-A driver is four members:
+A driver has four members:
 
 ```ts
 interface StorageDriver {
-  readonly name: string; // routing key written into the reference; must match across processes
-  readonly type: string; // stable implementation ID, reported via Worker heartbeat
+  readonly name: string; // written into each reference; must match across processes
+  readonly type: string; // identifies the implementation, reported in Worker heartbeats
   store(context, payloads): Promise<StorageDriverClaim[]>;
   retrieve(context, claims): Promise<Payload[]>;
 }
 ```
 
-The SDK handles the rest: it measures each payload, batches the over-threshold ones per
-driver, calls `store`, and swaps in a reference carrying the driver name and the claim you
-returned. Ordering is your contract to keep, one claim per payload. A claim is an opaque
-`Record<string, string>`, and it lands in Workflow History, so keep it small and free of
-secrets.
+The SDK passes `store` the payloads that are over the threshold. The driver returns one
+claim per payload, in the same order. A claim is a `Record<string, string>` that the
+driver later uses to find the payload. Claims are recorded in Workflow History, so keep
+them small and free of secrets.
 
-`store` receives a `target` describing the Workflow or Activity that produced the payloads
-(namespace, ID, run ID, type), which this driver uses to lay out keys. If a driver throws,
-the enclosing Workflow or Activity Task fails **retryably**, so transient I/O errors
-recover on their own.
+Wrap each storage operation in `context.limiter.permit(...)`. The SDK uses it to cap how
+many operations run at once. If a driver throws, the Workflow or Activity Task fails and
+is retried.
 
 ## Code
 
-- [`filesystem-storage-driver.ts`](./src/filesystem-storage-driver.ts) — the custom driver.
-  Content-addresses each payload by SHA-256, writes it atomically, verifies the hash on
-  read, and refuses keys that escape the storage root. The comments cover the decisions
-  and the alternatives at each one.
-- [`data-converter.ts`](./src/data-converter.ts) — wires the driver into an
-  `ExternalStorage`, with the size threshold and the multi-driver `driverSelector` option.
-- [`workflows.ts`](./src/workflows.ts) — an ordinary Workflow. Documents which of its four
-  payloads get offloaded, by whom, and when.
-- [`activities.ts`](./src/activities.ts) — one Activity that takes and returns a large
-  payload, one that takes a large payload and returns a small one.
-- [`worker.ts`](./src/worker.ts) / [`client.ts`](./src/client.ts) — both sides configured.
-- [`inspect.ts`](./src/inspect.ts) — prints the references Temporal Server actually holds
-  alongside the blobs on disk they point at.
+- [`filesystem-storage-driver.ts`](./src/filesystem-storage-driver.ts): the driver. It
+  names each blob by the SHA-256 hash of its bytes, writes atomically, checks the hash on
+  read, and refuses keys that resolve outside the storage directory.
+- [`data-converter.ts`](./src/data-converter.ts): registers the driver and sets the size
+  threshold.
+- [`workflows.ts`](./src/workflows.ts) and [`activities.ts`](./src/activities.ts): an
+  ordinary Workflow and Activities with no storage-specific code.
+- [`worker.ts`](./src/worker.ts) and [`client.ts`](./src/client.ts): both use the same
+  `DataConverter`.
+- [`inspect.ts`](./src/inspect.ts): prints what Temporal Server holds for a Workflow
+  Execution and the blobs on disk its references point at.
 
 ## Running this sample
 
@@ -75,9 +70,7 @@ recover on their own.
 1. In another shell, `npm run workflow` to run the Workflow Client.
 1. `npm run inspect <workflowId>` to see what was stored where.
 
-The Client passes a 1 MiB document and gets ~1 MiB of extracted text back. Inline, that
-same payload would cross the wire five times, each crossing over the SDK's default 512 KiB
-outbound size warning and pushing toward the server's 2 MiB per-payload limit:
+The Client sends a 1 MiB document and receives about 1 MiB of extracted text back:
 
 ```
 Starting workflow with a 1048590 byte document
@@ -90,67 +83,52 @@ To see what the server actually stored, run:
   npm run inspect document-V1StGXR8_Z5jdHi6B
 ```
 
-`npm run inspect` then shows the same execution from the server's side. Every large
-payload is a reference of a few hundred bytes; the small one was left inline (keys
-abbreviated here):
+`npm run inspect` shows the same Execution from the server's side. Each large payload is a
+reference of a few hundred bytes. The small one stays inline (keys shortened here):
 
 ```
 History payloads for document-V1StGXR8_Z5jdHi6B:
 
-  #1 WORKFLOW_EXECUTION_STARTED: 300 bytes on the wire (reference to 1066065 bytes in 'sample.filesystemdriver', key=v1/wf/default/processDocument/document-.../null/sha256/1558f39e...)
-  #5 ACTIVITY_TASK_SCHEDULED: 332 bytes on the wire (reference to 1066065 bytes in 'sample.filesystemdriver', key=v1/wf/.../d0dd96bc-.../sha256/1558f39e...)
-  #7 ACTIVITY_TASK_COMPLETED: 332 bytes on the wire (reference to 1066023 bytes in 'sample.filesystemdriver', key=v1/wf/.../d0dd96bc-.../sha256/dfb0fab1...)
-  #11 ACTIVITY_TASK_SCHEDULED: 332 bytes on the wire (reference to 1066023 bytes in 'sample.filesystemdriver', key=v1/wf/.../d0dd96bc-.../sha256/dfb0fab1...)
+  #1 WORKFLOW_EXECUTION_STARTED: 304 bytes on the wire (reference to 1066065 bytes in 'sample.filesystemdriver', key=v1/wf/default/processDocument/document-.../null/sha256/1558f39e...)
+  #5 ACTIVITY_TASK_SCHEDULED: 336 bytes on the wire (reference to 1066065 bytes in 'sample.filesystemdriver', key=v1/wf/.../d0dd96bc-.../sha256/1558f39e...)
+  #7 ACTIVITY_TASK_COMPLETED: 336 bytes on the wire (reference to 1066023 bytes in 'sample.filesystemdriver', key=v1/wf/.../d0dd96bc-.../sha256/dfb0fab1...)
+  #11 ACTIVITY_TASK_SCHEDULED: 336 bytes on the wire (reference to 1066023 bytes in 'sample.filesystemdriver', key=v1/wf/.../d0dd96bc-.../sha256/dfb0fab1...)
   #13 ACTIVITY_TASK_COMPLETED: 47 bytes on the wire (inline)
-  #17 WORKFLOW_EXECUTION_COMPLETED: 332 bytes on the wire (reference to 1066137 bytes in 'sample.filesystemdriver', key=v1/wf/.../d0dd96bc-.../sha256/0a4efcbf...)
+  #17 WORKFLOW_EXECUTION_COMPLETED: 336 bytes on the wire (reference to 1066137 bytes in 'sample.filesystemdriver', key=v1/wf/.../d0dd96bc-.../sha256/0a4efcbf...)
 ```
 
-Four things this output shows:
+What this shows:
 
-- **The Client and the Worker are separate processes.** The blob behind event #1 was
-  written by the Client and read by the Worker. Nothing coordinates them beyond both
-  drivers resolving the same directory.
-- **The threshold is per payload, not per Activity.** `summarize` returned 47 bytes at
-  #13, under the 32 KiB threshold, so it stayed inline. Its 1 MiB _argument_ at #11 did
-  not.
-- **Identical content deduplicates.** #7 and #11 are the same key: the extracted text was
-  stored once when the Activity completed, and the reference was reused when it became the
-  next Activity's argument.
-- **Deduplication stops at the key prefix.** #1 and #5 have the same hash under different
-  prefixes, so the document is on disk twice. The Client stored it before a run ID
-  existed, hence the `null` segment; the Worker stored it again under the real run ID.
-  Four blobs, ~4 MiB, for one 1 MiB document. `buildKeyPrefix` in the driver explains the
-  tradeoff and how to trade it the other way.
+- **The Client and the Worker share storage, not memory.** The Client wrote the blob behind
+  event #1 and the Worker read it. Both resolve the same directory.
+- **The threshold applies to each payload.** `summarize` returned 47 bytes at #13, so its
+  result stayed inline. Its 1 MiB argument at #11 was offloaded.
+- **Identical bytes are stored once within a run.** #7 and #11 share a key. The extracted
+  text was stored when the Activity completed, and the same blob served as the next
+  Activity's argument.
+- **Keys are grouped by run.** #1 and #5 have the same hash under different prefixes. The
+  Client stored the document before the run ID existed, so its key has `null` in place of
+  the run ID. The Worker stored it again under the real run ID.
 
 ## Testing
 
-`npm test` runs both suites:
-
-- [`filesystem-storage-driver.test.ts`](./src/test/filesystem-storage-driver.test.ts) —
-  the driver on its own: byte-for-byte round trips, deduplication, a second driver
-  instance reading what the first wrote, and the failure paths (corrupted blob, hostile
-  Workflow ID, claim pointing outside the storage root, oversized payload).
-- [`workflows.test.ts`](./src/test/workflows.test.ts) — the Workflow against a test
-  server, asserting the large payloads are references in History and that below-threshold
-  payloads are not offloaded at all.
+`npm test` runs the driver tests on their own and the Workflow against a test server. The
+Workflow tests check that large payloads appear in History as references and that small
+payloads are not offloaded.
 
 ## Before using this in production
 
-- **Prefer a vended driver.** The SDK ships
+- **Prefer a published driver.** The SDK provides
   [`@temporalio/external-storage-s3`](https://github.com/temporalio/sdk-typescript/tree/main/contrib/external-storage-s3)
   and
   [`@temporalio/external-storage-gcs`](https://github.com/temporalio/sdk-typescript/tree/main/contrib/external-storage-gcs).
-  Write your own only if neither backend fits. This driver exists to show what the
-  interface asks of you.
-- **Shared storage is required.** A local directory only works here because everything
-  runs on one machine. Real Workers need storage all of them can reach.
-- **Nothing deletes blobs.** Retention is on you: an object-store lifecycle policy, or a
-  reaper keyed on Workflow completion. Blobs must outlive every History that references
-  them, including retention on completed Executions, replay, and Workflow Reset.
-- **Payloads leave Temporal's trust boundary.** Whatever you offload is now protected by
-  your storage's access control and encryption at rest, not Temporal's. Combine with a
-  `PayloadCodec` if you need the bytes encrypted before they land there (see the
+- **Use shared storage.** A local directory works here only because every process runs on
+  one machine.
+- **Delete blobs yourself.** Nothing in this sample deletes them. Blobs must outlive every
+  History that refers to them, including the retention period of closed Executions.
+- **Protect the storage.** Offloaded payloads are protected by your storage's access
+  controls, not Temporal's. Add a `PayloadCodec` to encrypt them first (see the
   [encryption](../encryption) sample).
-- **The Web UI shows references, not values.** Offloaded payloads render as
-  `ExternalStorageReference` in History. A [Codec Server](https://docs.temporal.io/production-deployment/data-encryption)
+- **Expect references in the Web UI.** History shows offloaded payloads as
+  `ExternalStorageReference`. A [Codec Server](https://docs.temporal.io/production-deployment/data-encryption)
   can resolve them for viewing.
