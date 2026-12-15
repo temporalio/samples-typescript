@@ -17,7 +17,7 @@ describe('Nexus completion callbacks', () => {
   before(async () => {
     const executable = process.env.TEMPORAL_CLI_PATH
       ? { type: 'existing-path' as const, path: process.env.TEMPORAL_CLI_PATH }
-      : { type: 'cached-download' as const, version: 'v1.9.2-nexus-handler-callbacks' };
+      : { type: 'cached-download' as const, version: 'v1.10.5-nexus-handler-callbacks' };
     testEnv = await TestWorkflowEnvironment.createLocal({
       server: {
         executable,

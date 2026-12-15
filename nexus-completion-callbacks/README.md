@@ -18,7 +18,7 @@ The APIs used by this sample are experimental and may be subject to breaking cha
 
 ## Run locally
 
-Nexus completion callbacks currently require a pre-release Temporal CLI build. Download [Temporal CLI `v1.9.2-nexus-handler-callbacks`](https://github.com/temporalio/cli/releases/tag/v1.9.2-nexus-handler-callbacks), extract it, and put the `temporal` executable in this directory. The commands below run it as `./temporal`, so it doesn't conflict with any `temporal` CLI you already have installed.
+Nexus completion callbacks currently require a pre-release Temporal CLI build. Download [Temporal CLI `v1.10.5-nexus-handler-callbacks`](https://github.com/temporalio/cli/releases/tag/v1.10.5-nexus-handler-callbacks), extract it, and put the `temporal` executable in this directory. The commands below run it as `./temporal`, so it doesn't conflict with any `temporal` CLI you already have installed.
 
 The server and both Workers keep running, so run each step in its own terminal.
 
