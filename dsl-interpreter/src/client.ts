@@ -29,11 +29,12 @@ async function run() {
   const client = new Client({ connection });
 
   // Invoke the `DSLInterpreter` Workflow, only resolved when the workflow completes
-  await client.workflow.execute(DSLInterpreter, {
+  const variables = await client.workflow.execute(DSLInterpreter, {
     args: [dslInput],
     taskQueue: 'dsl-interpreter',
     workflowId: 'my-dsl-id',
   });
+  console.log('Final variables:', variables);
 }
 
 run().catch((err) => {

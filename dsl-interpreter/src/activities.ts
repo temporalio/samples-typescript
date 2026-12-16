@@ -19,6 +19,7 @@ export async function activity2({ arg }: Activity2Input): Promise<ActivityResult
 }
 export async function activity3({ arg2, arg }: Activity3Input): Promise<ActivityResult> {
   if (!arg2) throw new Error('arg2 is required');
+  log.info('Executing activity3', { arg2, arg });
   return {
     value: `activity3 received arg2: ${arg2}:
 
@@ -33,6 +34,7 @@ export async function activity4({ result1 }: Activity4Input): Promise<ActivityRe
 }
 
 export async function activity5({ arg3, result4 }: Activity5Input): Promise<ActivityResult> {
+  log.info('Executing activity5', { arg3, result4 });
   return {
     value: `activity5 received:
   arg3: ${arg3}:
