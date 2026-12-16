@@ -24,7 +24,6 @@ async function run() {
   const config = loadClientConnectConfig();
   const connection = await Connection.connect(config.connectionOptions);
 
-  // No external storage here, so History comes back with the references unresolved.
   const client = new Client({ connection });
   const { events } = await client.workflow.getHandle(workflowId).fetchHistory();
 

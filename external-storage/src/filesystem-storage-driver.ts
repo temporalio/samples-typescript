@@ -166,12 +166,11 @@ export class FileSystemStorageDriver implements StorageDriver {
 }
 
 /**
- * Groups blobs by the Workflow or Activity that stored them, so that cleaning up after a
- * run can be a directory removal.
+ * Groups blobs by the Workflow or Activity that stored them. Payloads stored without a run
+ * ID, such as start inputs, Signals, Updates, and continue-as-new inputs, land under a
+ * `null` run ID, so a run's directory does not hold every blob that run uses.
  *
- * The cost is that identical bytes stored by different runs are written twice. A Client
- * also stores a Workflow's input before the run ID exists, so that blob lands under a
- * `null` run ID and the Worker may store the same bytes again under the real one.
+ * The cost is that identical bytes stored under different prefixes are written twice.
  */
 function buildKeyPrefix(target: StorageDriverTargetInfo | undefined): string {
   if (target === undefined) return KEY_LAYOUT_VERSION;

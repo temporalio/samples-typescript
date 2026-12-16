@@ -77,8 +77,6 @@ describe('processDocument with external storage', function () {
   it('keeps the large payloads out of Workflow History', async () => {
     const { workflowId } = await runWorkflow(PAYLOAD_SIZE_THRESHOLD * 8);
 
-    // A Client *without* external storage sees what the server holds: references.
-    // A Client *with* it configured, as in the test above, gets the real values back.
     const { events } = await env.client.workflow.getHandle(workflowId).fetchHistory();
 
     const startInput = events?.find((event) => event.workflowExecutionStartedEventAttributes)
