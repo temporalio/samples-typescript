@@ -23,6 +23,7 @@ const TSCONFIG_EXCLUDE = [
   'food-delivery',
   'lambda-worker',
   'nestjs-exchange-rates',
+  'nestjs-order-approval',
   'empty',
   'hello-world',
   'scratchpad',

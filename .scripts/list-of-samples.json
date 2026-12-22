@@ -31,6 +31,7 @@
     "monorepo-folders",
     "mutex",
     "nestjs-exchange-rates",
+    "nestjs-order-approval",
     "nextjs-ecommerce-oneclick",
     "nexus-cancellation",
     "nexus-completion-callbacks",

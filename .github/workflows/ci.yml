@@ -64,6 +64,7 @@ jobs:
             langsmith
             mutex
             nestjs-exchange-rates
+            nestjs-order-approval
             nexus-completion-callbacks
             nexus-serialization-context
             nexus-standalone-activity

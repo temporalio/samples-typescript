@@ -203,6 +203,7 @@ and you'll be given the list of sample options.
 
 ### Full-stack apps
 
+- [**NestJS order approval**](./nestjs-order-approval): Inject a typed Workflow client into a NestJS controller, send an approval Signal, and check Worker health with Terminus.
 - **Next.js**:
   - [**One-click e-commerce**](https://github.com/temporalio/samples-typescript/tree/main/nextjs-ecommerce-oneclick): Buy an item with one click, and the Workflow will wait 5 seconds to see if the user cancels before it executes the order.
   - [**Food delivery**](https://github.com/temporalio/samples-typescript/tree/main/food-delivery): Multi-step business process with Signals, Queries, Activities, timeouts, and List Workflow API. Turborepo monorepo with 2 Next.js apps and a tRPC API.
