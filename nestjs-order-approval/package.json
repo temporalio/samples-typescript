@@ -1,0 +1,53 @@
+{
+  "name": "temporal-nestjs-order-approval",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "build": "tsc --build",
+    "build.watch": "tsc --build --watch",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "lint": "eslint .",
+    "start": "ts-node src/worker.ts",
+    "start.watch": "nodemon src/worker.ts",
+    "workflow": "ts-node src/client.ts",
+    "test": "npm run build && node --test lib/test.js"
+  },
+  "nodemonConfig": {
+    "signal": "SIGTERM",
+    "execMap": {
+      "ts": "ts-node"
+    },
+    "ext": "ts",
+    "watch": [
+      "src"
+    ]
+  },
+  "dependencies": {
+    "@nestjs/common": "^12.7.4",
+    "@nestjs/core": "^12.7.4",
+    "@nestjs/platform-express": "^12.7.4",
+    "@nestjs/terminus": "^12.2.1",
+    "@temporalio/activity": "1.28.0",
+    "@temporalio/client": "1.28.0",
+    "@temporalio/common": "1.28.0",
+    "@temporalio/worker": "1.28.0",
+    "@temporalio/workflow": "1.28.0",
+    "@usex/nestjs-temporal": "1.0.0",
+    "reflect-metadata": "^0.2.2",
+    "rxjs": "^7.8.2"
+  },
+  "devDependencies": {
+    "@temporalio/testing": "1.28.0",
+    "@tsconfig/node22": "^22.0.0",
+    "@types/node": "22.20.8",
+    "@typescript-eslint/eslint-plugin": "^8.72.1",
+    "@typescript-eslint/parser": "^8.72.1",
+    "eslint": "^8.57.1",
+    "eslint-config-prettier": "^9.1.0",
+    "nodemon": "^3.1.7",
+    "prettier": "^3.4.2",
+    "ts-node": "^10.9.2",
+    "typescript": "^6.0.3"
+  }
+}
