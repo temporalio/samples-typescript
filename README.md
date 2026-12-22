@@ -147,6 +147,7 @@ and you'll be given the list of sample options.
 
 - [**Production Build**](./production): Build code in advance for faster Worker startup times.
 - [**Environment Configuration**](./env-config): Configure Temporal Client connections using TOML configuration files with support for multiple environment profiles and programmatic overrides.
+- [**Worker Health Check**](./worker-health-check): Expose `/health` and `/ready` HTTP endpoints for a Temporal Worker using Express, for use with container orchestrator probes.
 - [**Patching**](https://docs.temporal.io/workflows/#workflow-versioning): Patch in new Workflow code when making updates to Workflows that have executions in progress in production.
 - [**Custom Logger**](./custom-logger): Use a [winston](https://github.com/winstonjs/winston) logger to get logs out of all SDK components.
 - [**Sinks**](./sinks): Use Sinks to extract data out of Workflows for alerting/logging/metrics/tracing purposes.

@@ -60,6 +60,7 @@
     "timer-progress",
     "vercel-ai-sdk",
     "vscode-debugger",
+    "worker-health-check",
     "worker-specific-task-queues",
     "worker-versioning",
     "workflow-streams",
