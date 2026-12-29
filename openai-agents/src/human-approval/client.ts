@@ -10,7 +10,10 @@ async function run() {
     throw new Error('OPENAI_API_KEY environment variable is required');
   }
 
-  const scenario = process.argv[2] ?? 'human-approval';
+  const scenario = process.argv[2] ?? 'approve';
+  if (!['approve', 'reject', 'timeout'].includes(scenario)) {
+    throw new Error(`Unknown scenario: ${scenario}`);
+  }
   console.log(`Running scenario: ${scenario}`);
 
   const connection = await Connection.connect();
@@ -25,12 +28,16 @@ async function run() {
   const handle = await client.workflow.start(approvalWorkflow, {
     taskQueue,
     workflowId,
-    args: [{}],
+    args: [scenario === 'timeout' ? { approvalTimeoutMs: 10_000 } : {}],
   });
 
   console.log(`Started workflow ${handle.workflowId}`);
-  console.log('Sending approval signal...');
-  await handle.signal('approve');
+  if (scenario === 'timeout') {
+    console.log('Sending no signal, the approval expires after 10 seconds...');
+  } else {
+    console.log(`Sending ${scenario} signal...`);
+    await handle.signal(scenario);
+  }
   console.log((await handle.result()).text);
 }
 

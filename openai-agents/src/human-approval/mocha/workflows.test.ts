@@ -41,13 +41,20 @@ describe('openai-agents/human-approval workflow scenarios', function () {
     return { worker, provider };
   }
 
+  // The dangerousAction results that were sent back to the model after the run resumed.
+  function actionResults(provider: FakeModelProvider) {
+    return provider.model.requests
+      .flatMap((req) => (Array.isArray(req.input) ? req.input : []))
+      .filter((item) => item.type === 'function_call_result' && item.name === 'dangerousAction');
+  }
+
   it('approvalWorkflow: interruption produced, approval signal triggers continueAsNew, resumed run completes', async () => {
     const taskQueue = 'test-human-approval';
 
     // Two model turns total across both workflow runs:
     //   Turn 1 (original run): model requests dangerousAction → needsApproval interruption
     //   Turn 2 (resumed run after continueAsNew): tool executed, result returned to model → final text
-    const { worker } = await makeWorker(taskQueue, [
+    const { worker, provider } = await makeWorker(taskQueue, [
       toolCallResponse('dangerousAction', { reason: 'demo' }),
       textResponse('Action completed successfully.'),
     ]);
@@ -64,5 +71,56 @@ describe('openai-agents/human-approval workflow scenarios', function () {
     });
 
     assert.deepStrictEqual(result, { text: 'Action completed successfully.' });
+
+    const results = actionResults(provider);
+    assert.strictEqual(results.length, 1, 'the model should receive exactly one dangerousAction result');
+    assert.ok(JSON.stringify(results).includes('did: demo'), 'an approved action should run');
+  });
+
+  it('approvalWorkflow: reject signal resumes the run without executing the action', async () => {
+    const taskQueue = 'test-human-approval-reject';
+    const { worker, provider } = await makeWorker(taskQueue, [
+      toolCallResponse('dangerousAction', { reason: 'demo' }),
+      textResponse('The action was denied.'),
+    ]);
+
+    const result = await worker.runUntil(async () => {
+      const handle = await testEnv.client.workflow.start(approvalWorkflow, {
+        args: [{}],
+        workflowId: 'test-human-approval-reject-' + Date.now(),
+        taskQueue,
+      });
+
+      await handle.signal('reject');
+      return handle.result();
+    });
+
+    assert.deepStrictEqual(result, { text: 'The action was denied.' });
+
+    const results = actionResults(provider);
+    assert.strictEqual(results.length, 1, 'the model should be told about the rejection');
+    assert.ok(!JSON.stringify(results).includes('did: demo'), 'a rejected action should not run');
+  });
+
+  it('approvalWorkflow: no answer before the timeout denies the action', async () => {
+    const taskQueue = 'test-human-approval-timeout';
+    const { worker, provider } = await makeWorker(taskQueue, [
+      toolCallResponse('dangerousAction', { reason: 'demo' }),
+      textResponse('The action was denied.'),
+    ]);
+
+    const result = await worker.runUntil(
+      testEnv.client.workflow.execute(approvalWorkflow, {
+        args: [{ approvalTimeoutMs: 1_000 }],
+        workflowId: 'test-human-approval-timeout-' + Date.now(),
+        taskQueue,
+      }),
+    );
+
+    assert.deepStrictEqual(result, { text: 'The action was denied.' });
+
+    const results = actionResults(provider);
+    assert.strictEqual(results.length, 1, 'the model should be told about the rejection');
+    assert.ok(!JSON.stringify(results).includes('did: demo'), 'an unanswered action should not run');
   });
 });

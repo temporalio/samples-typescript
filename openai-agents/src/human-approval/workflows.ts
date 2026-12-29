@@ -3,9 +3,14 @@ import { TemporalOpenAIRunner } from '@temporalio/openai-agents/workflow';
 import { condition, continueAsNew, defineSignal, setHandler } from '@temporalio/workflow';
 
 export const approveSignal = defineSignal('approve');
+export const rejectSignal = defineSignal('reject');
+
+const ONE_DAY_MS = 24 * 60 * 60 * 1000;
 
 export interface ApprovalInput {
+  approvalTimeoutMs?: number;
   resumeFromRunState?: string;
+  approved?: boolean;
 }
 
 // @@@SNIPSTART typescript-openai-agents-approval-workflow
@@ -29,7 +34,7 @@ export async function approvalWorkflow(input: ApprovalInput = {}): Promise<Appro
 
   const agent = new Agent({
     name: 'Approver',
-    instructions: "You carry out the user's request using the dangerousAction tool.",
+    instructions: "You carry out the user's request using the dangerousAction tool. If denied, say so and stop.",
     tools: [action],
     modelSettings: { toolChoice: 'required' },
   });
@@ -39,15 +44,22 @@ export async function approvalWorkflow(input: ApprovalInput = {}): Promise<Appro
   if (input.resumeFromRunState !== undefined) {
     const state = await RunState.fromString(agent, input.resumeFromRunState);
     for (const interruption of state.getInterruptions()) {
-      state.approve(interruption);
+      if (input.approved) {
+        state.approve(interruption);
+      } else {
+        state.reject(interruption);
+      }
     }
     const resumed = await runner.run(agent, state);
     return { text: resumed.finalOutput ?? '' };
   }
 
-  let approved = false;
+  let approved: boolean | undefined;
   setHandler(approveSignal, () => {
     approved = true;
+  });
+  setHandler(rejectSignal, () => {
+    approved = false;
   });
 
   const result = await runner.run(agent, 'Delete the old backup files.');
@@ -56,8 +68,12 @@ export async function approvalWorkflow(input: ApprovalInput = {}): Promise<Appro
     return { text: result.finalOutput ?? '' };
   }
 
-  await condition(() => approved);
-  return continueAsNew<typeof approvalWorkflow>({ resumeFromRunState: result.state.toString() });
+  // If nobody answers in time, `approved` is still undefined and the action is denied.
+  await condition(() => approved !== undefined, input.approvalTimeoutMs ?? ONE_DAY_MS);
+  return continueAsNew<typeof approvalWorkflow>({
+    resumeFromRunState: result.state.toString(),
+    approved: approved ?? false,
+  });
   throw new Error('unreachable');
 }
 // @@@SNIPEND
